@@ -1,0 +1,411 @@
+/* Settings-driven looks (src/settings.ts writes the data-* attributes on <html>).
+   Dark is the default palette in styles.css / site.css; this file only overrides. */
+
+/* ------------------------------------------------------------------ light theme */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f0efea;
+  --bg-side: #e5e3dc;
+  --text: #24251f;
+  --muted: #62665b;
+  --panel: #fbfaf7; /* game panels */
+  --panel-2: #dedbd2;
+  --card: #e4e2da;
+  --card-hover: #d8d5cc;
+  --btn: #dcd9d0;
+  --btn-hover: #cfccc2;
+  --tile: #d6d3c9;
+  --text-strong: #1d1e19;
+  --text-2: #3b3d35;
+  --text-soft: #54574d;
+  --line: rgba(0, 0, 0, 0.09);
+  --float-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  /* gold stays gold on buttons and chips' backgrounds; gold text is darkened so it reads on light */
+  --gold-text: #8d6800;
+  --green: #d7ecd1;
+  --free: #2b6b22;
+}
+:root[data-theme='light'] .site-ui {
+  --panel: #fbfaf7;
+}
+/* accent words (game titles) and the per-game title colours, darkened for light backgrounds */
+:root[data-theme='light'] .hl {
+  color: color-mix(in srgb, var(--accent) 58%, #000);
+}
+:root[data-theme='light'] .verity-yellow {
+  color: #8a7000;
+}
+:root[data-theme='light'] .nnn-red {
+  color: #c4372b;
+}
+:root[data-theme='light'] .btn-gold,
+:root[data-theme='light'] .btn-primary {
+  color: #1b1b17;
+}
+
+/* ------------------------------------------------------------------ board colours */
+:root[data-board='brown'] {
+  --light: #edd6b0;
+  --dark: #b88762;
+  --hl-light: #f6eb72;
+  --hl-dark: #dcc34b;
+}
+:root[data-board='blue'] {
+  --light: #dee3e6;
+  --dark: #8ca2ad;
+  --hl-light: #c3d887;
+  --hl-dark: #92b166;
+}
+:root[data-board='grey'] {
+  --light: #dcdcd8;
+  --dark: #8d8f8a;
+  --hl-light: #e9e48f;
+  --hl-dark: #b9b46a;
+}
+
+/* ------------------------------------------------------------------ board options */
+:root[data-coords='off'] .coord {
+  display: none;
+}
+:root[data-hints='off'] .hint {
+  display: none;
+}
+
+/* swatches in Settings always show their own colours, whatever board is picked */
+[data-board-swatch='green'] {
+  --light: #e5e6ce;
+  --dark: #729256;
+}
+[data-board-swatch='brown'] {
+  --light: #edd6b0;
+  --dark: #b88762;
+}
+[data-board-swatch='blue'] {
+  --light: #dee3e6;
+  --dark: #8ca2ad;
+}
+[data-board-swatch='grey'] {
+  --light: #dcdcd8;
+  --dark: #8d8f8a;
+}
+
+/* ------------------------------------------------------------------ settings form (page + in-game dialog) */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.set-group {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 6px 18px;
+}
+.set-title {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.set-title + .set-row {
+  border-top: 0;
+}
+.set-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-strong);
+}
+.set-hint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.set-control {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* segmented control */
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--tile);
+}
+.seg-opt span {
+  display: block;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.seg-opt:hover span {
+  color: var(--text-strong);
+}
+.seg-opt input:checked + span {
+  background: var(--btn-hover);
+  color: var(--text-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+:root[data-theme='light'] .seg-opt input:checked + span {
+  background: #fff;
+}
+.seg-opt input:focus-visible + span,
+.swatch-opt input:focus-visible ~ .swatch {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* board swatches */
+.swatches {
+  display: flex;
+  gap: 10px;
+}
+.swatch-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.swatch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px transparent;
+  transition: box-shadow 0.15s, transform 0.1s;
+}
+.swatch i:nth-child(1),
+.swatch i:nth-child(4) {
+  background: var(--light);
+}
+.swatch i:nth-child(2),
+.swatch i:nth-child(3) {
+  background: var(--dark);
+}
+.swatch-opt:hover .swatch {
+  transform: translateY(-1px);
+}
+.swatch-opt input:checked ~ .swatch {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+.swatch-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.swatch-opt input:checked ~ .swatch-name {
+  color: var(--text-strong);
+}
+
+/* on/off switch */
+.switch {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tile);
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.switch[aria-checked='true'] {
+  background: #81b64c;
+}
+.switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s;
+}
+.switch[aria-checked='true'] .switch-knob {
+  transform: translateX(20px);
+}
+.switch:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* volume */
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.volume input {
+  width: 180px;
+  accent-color: #81b64c;
+  cursor: pointer;
+}
+.volume input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.volume-value {
+  min-width: 40px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+}
+.set-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* in-game dialog */
+.settings-dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 18px 20px 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.settings-dialog .set-group {
+  background: var(--panel-2);
+}
+:root[data-theme='light'] .settings-dialog .set-group {
+  background: var(--card);
+}
+.settings-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.settings-dialog-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+.settings-close {
+  min-height: 40px;
+  width: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 560px) {
+  .set-row {
+    flex-wrap: wrap;
+  }
+  .set-row:has(.seg),
+  .set-row:has(.swatches),
+  .set-row:has(.volume) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .set-row:has(.seg) .set-control,
+  .set-row:has(.swatches) .set-control,
+  .set-row:has(.volume) .set-control {
+    justify-content: flex-start;
+  }
+  .volume {
+    width: 100%;
+  }
+  .volume input {
+    flex: 1;
+    width: auto;
+  }
+  .settings-backdrop {
+    padding: 10px;
+  }
+  .settings-dialog {
+    padding: 14px 14px 18px;
+    max-height: calc(100dvh - 20px);
+  }
+  .set-group {
+    padding: 4px 14px;
+  }
+}
+
+/* profile picture */
+.pfp {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.pfp .pfp-preview {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.pfp-preview.avatar-ph span {
+  font-size: 30px;
+}
+.pfp-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.pfp-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pfp-btn {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.pfp-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.pfp-remove {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-soft);
+}
+.pfp-error {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e0675a;
+}
+:root[data-theme='light'] .pfp-error {
+  color: #b23a2d;
+}
+.set-row-pfp {
+  padding: 14px 0;
+}

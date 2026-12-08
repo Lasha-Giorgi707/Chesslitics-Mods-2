@@ -1,0 +1,38 @@
+{
+  "name": "chesslitics-mods",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/copy-engine.mjs",
+    "dev": "vite",
+    "build": "node scripts/copy-engine.mjs && tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:engine": "vitest run tests/engine",
+    "sim": "node --import tsx scripts/sim.ts",
+    "sim:verity": "node --import tsx scripts/sim-verity.ts",
+    "sim:nnn": "node --import tsx scripts/sim-nnn.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "lucide-react": "1.87.0",
+    "marked": "18.4.0",
+    "onnxruntime-web": "1.31.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "7.18.7",
+    "stockfish": "19.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

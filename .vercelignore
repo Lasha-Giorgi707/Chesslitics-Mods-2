@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.log
+# copied from node_modules by scripts/copy-engine.mjs during the build
+public/engine/stockfish-*
+public/engine/COPYING-stockfish.txt
+# full-size logo master, not used by the site
+source
+# The chess.com sounds and the Stockfish avatar ARE uploaded: the owner chose to publish them on 2026-12-04.
+# See README.
